@@ -31,3 +31,13 @@ gallery.querySelectorAll('button').forEach((b) => {
     if (img) track.scrollBy({ left: b.dataset.dir * (img.offsetWidth + 14), behavior: 'smooth' });
   });
 });
+
+// Pasek cookies: pokazuje się do pierwszego kliknięcia
+const bar = document.getElementById('cookies');
+let seen = false;
+try { seen = localStorage.getItem('cookies-info') === '1'; } catch (e) {}
+bar.hidden = seen;
+bar.querySelector('button').addEventListener('click', () => {
+  bar.hidden = true;
+  try { localStorage.setItem('cookies-info', '1'); } catch (e) {}
+});

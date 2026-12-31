@@ -107,3 +107,15 @@ footer{border-top:1px solid #2b372f;padding:44px 0}
   .btn.small{font-size:14px;padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:15;max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border-radius:8px;padding:18px 20px;display:flex;align-items:center;gap:20px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.cookies[hidden]{display:none}
+.cookies p{margin:0;font-size:15px;line-height:1.5}
+.cookies a{color:inherit;font-weight:700}
+.cookies .btn{flex:none}
+.cookies .btn:hover{background:var(--ink);color:#fff}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(36px,5vw,56px)}
+.doc h2{font:700 22px/1.3 Arial,sans-serif;text-transform:none;margin:34px 0 8px}
+.doc a{color:inherit;font-weight:700}
+@media(max-width:560px){.cookies{flex-direction:column;align-items:stretch;gap:14px}.cookies .btn{text-align:center}}
