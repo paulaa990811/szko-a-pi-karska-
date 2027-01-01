@@ -39,17 +39,3 @@ film.querySelector('button').addEventListener('click', (e) => {
   video.focus();
   video.play().catch(() => {});
 });
-
-// Galeria: strzałki przechodzą do sąsiedniego zdjęcia, z końca wracają na początek
-const track = document.querySelector('.track');
-document.querySelectorAll('.arrows button').forEach((b) => {
-  b.addEventListener('click', () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const now = track.scrollLeft;
-    const stops = [...track.children].map((i) => Math.min(i.offsetLeft - track.children[0].offsetLeft, max));
-    const to = b.dataset.dir === '1'
-      ? stops.find((x) => x > now + 4) ?? 0
-      : stops.filter((x) => x < now - 4).pop() ?? max;
-    track.scrollTo({ left: to, behavior: 'smooth' });
-  });
-});
