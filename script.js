@@ -13,23 +13,11 @@ document.querySelectorAll('form[data-title]').forEach((form) => {
   });
 });
 
-// Brakujące zdjęcia znikają: trener ma wtedy inicjały, a pusta galeria się chowa
-const gallery = document.getElementById('galeria');
-const track = gallery.querySelector('.track');
-document.querySelectorAll('.photo img, .track img').forEach((img) => {
-  const drop = () => {
-    img.remove();
-    if (!track.querySelector('img')) gallery.hidden = true;
-  };
+// Brakujące zdjęcie trenera znika i widać inicjały
+document.querySelectorAll('.photo img').forEach((img) => {
+  const drop = () => img.remove();
   if (img.complete && !img.naturalWidth) drop();
   else img.addEventListener('error', drop);
-});
-
-gallery.querySelectorAll('button').forEach((b) => {
-  b.addEventListener('click', () => {
-    const img = track.querySelector('img');
-    if (img) track.scrollBy({ left: b.dataset.dir * (img.offsetWidth + 14), behavior: 'smooth' });
-  });
 });
 
 // Pasek cookies: pokazuje się do pierwszego kliknięcia
