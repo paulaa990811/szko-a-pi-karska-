@@ -29,3 +29,13 @@ bar.querySelector('button').addEventListener('click', () => {
   bar.hidden = true;
   try { localStorage.setItem('cookies-info', '1'); } catch (e) {}
 });
+
+// Film: przycisk uruchamia odtwarzanie i włącza zwykłe sterowanie (dźwięk, pełny ekran)
+const film = document.querySelector('.film');
+film.querySelector('button').addEventListener('click', (e) => {
+  const video = film.querySelector('video');
+  e.currentTarget.hidden = true;
+  video.controls = true;
+  video.focus();
+  video.play().catch(() => {});
+});
