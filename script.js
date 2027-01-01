@@ -1,15 +1,15 @@
-// Numer WhatsApp, na który trafiają zgłoszenia
-const WHATSAPP = '48531863233';
+// Adres, na który trafiają zgłoszenia i wiadomości
+const EMAIL = 'treningi@pftraining.pl';
 
-// Formularze: otwierają WhatsApp z gotową wiadomością
+// Formularze: otwierają pocztę z gotową wiadomością
 document.querySelectorAll('form[data-title]').forEach((form) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const lines = [...new FormData(form)]
+    const text = [...new FormData(form)]
       .filter(([, v]) => v.trim())
-      .map(([k, v]) => `${k}: ${v.trim()}`);
-    const text = [form.dataset.title, ...lines].join('\n');
-    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+      .map(([k, v]) => `${k}: ${v.trim()}`)
+      .join('\r\n');
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.dataset.title)}&body=${encodeURIComponent(text)}`;
   });
 });
 

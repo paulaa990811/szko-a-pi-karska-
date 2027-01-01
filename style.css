@@ -137,3 +137,5 @@ footer{border-top:1px solid #2b372f;padding:44px 0}
 .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-color:#6d8036 transparent}
 .track img{flex:none;width:auto;max-width:none;height:clamp(240px,34vw,420px);border-radius:6px;scroll-snap-align:start}
 .track:focus-visible{outline:3px solid #6aa7ff;outline-offset:3px}
+
+.note a{color:inherit;font-weight:700}
